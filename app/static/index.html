@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>pingyin_fastlabel_demo</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header id="toolbar">
+      <div class="toolbar-left">
+        <div class="group">
+          <input id="fileInput" type="file" accept="audio/*" />
+          <button id="uploadBtn">Upload</button>
+          <button id="runAsrBtn" disabled>Run ASR</button>
+        </div>
+
+        <div class="group">
+          <button id="playPauseBtn" disabled>Play</button>
+          <label class="inline">
+            Speed
+            <select id="speedSelect">
+              <option value="0.5">0.5x</option>
+              <option value="1" selected>1x</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.5x</option>
+              <option value="2">2x</option>
+            </select>
+          </label>
+          <button id="prevBtn" disabled>Prev (P)</button>
+          <button id="nextBtn" disabled>Next (N)</button>
+        </div>
+      </div>
+
+      <div class="toolbar-right">
+        <div class="group">
+          <label class="toggle">
+            <input id="showSpecToggle" type="checkbox" />
+            Spectrogram
+          </label>
+        </div>
+
+        <div class="group">
+          <button id="exportJsonBtn" disabled>Export JSON</button>
+          <button id="exportSrtBtn" disabled>SRT</button>
+          <button id="exportVttBtn" disabled>VTT</button>
+          <button id="exportTxtBtn" disabled>TXT</button>
+        </div>
+
+        <div class="group">
+          <button id="undoBtn" disabled>Undo</button>
+          <button id="redoBtn" disabled>Redo</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="layout">
+      <section id="workspace">
+        <audio id="audio" preload="metadata"></audio>
+        <div id="statusBar">
+          <div class="status-left">
+            <span id="statusProject">Project: —</span>
+            <span id="statusAudio">Audio: —</span>
+          </div>
+          <div class="status-right">
+            <span id="statusHint">Click wav to seek+play. Click Cand_X to select (green). Click the selected Cand again to edit. Ctrl+Z/Ctrl+Y undo/redo.</span>
+          </div>
+        </div>
+        <div id="stripes"></div>
+      </section>
+
+      <aside id="sidebar">
+        <div class="tabs">
+          <button class="tab active" data-tab="rules">Replace Rules</button>
+          <button class="tab" data-tab="hp">Hyperparameters</button>
+          <button class="tab" data-tab="stats">Stats</button>
+        </div>
+
+        <div id="tab-rules" class="tab-panel active">
+          <div class="panel-actions">
+            <button id="applyAllPreviewBtn" disabled>Preview all enabled</button>
+            <button id="applyAllBtn" disabled>Apply all enabled</button>
+          </div>
+          <div id="rulesList" class="rules-list"></div>
+          <div id="rulesPreview" class="preview"></div>
+        </div>
+
+        <div id="tab-hp" class="tab-panel">
+          <div class="form">
+            <label>
+              min_len_for_edit_rules
+              <input id="hpMinEdit" type="number" min="0" step="1" />
+            </label>
+            <label>
+              min_len_for_swap_rules
+              <input id="hpMinSwap" type="number" min="0" step="1" />
+            </label>
+            <label>
+              match_mode
+              <select id="hpMatchMode">
+                <option value="exact">exact</option>
+                <option value="whole_word" selected>whole_word</option>
+                <option value="substring">substring</option>
+              </select>
+            </label>
+            <label class="inline">
+              <input id="hpSubstringFallback" type="checkbox" />
+              allow_substring_fallback
+            </label>
+            <button id="hpSaveBtn" disabled>Save</button>
+          </div>
+        </div>
+
+        <div id="tab-stats" class="tab-panel">
+          <div id="statsBox" class="stats"></div>
+        </div>
+      </aside>
+    </main>
+
+    <div id="toast" aria-live="polite"></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
