@@ -1,2 +1,2 @@
-"""pingyin_fastlabel_demo package."""
+"""pinyin_fastlabel_demo package."""
 

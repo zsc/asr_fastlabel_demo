@@ -335,7 +335,19 @@ function renderStripes() {
       } else {
         const list = document.createElement("div");
         list.className = "candList";
-        (s.variants || []).slice(0, 3).forEach((v, idx) => {
+
+        const allVariants = s.variants || [];
+        let displayVariants = allVariants;
+        if (s.state === "confirmed" || s.state === "edited") {
+          const selId = s.selected_variant_id;
+          const selected = selId ? allVariants.find((x) => x.variant_id === selId) : null;
+          if (selected) {
+            displayVariants = [selected, ...allVariants.filter((x) => x.variant_id !== selId)];
+          }
+        }
+        displayVariants = displayVariants.slice(0, 3);
+
+        displayVariants.forEach((v, idx) => {
           const cand = document.createElement("div");
           cand.className = "cand";
           if (v.variant_id === s.selected_variant_id) cand.classList.add("selected");
@@ -353,11 +365,7 @@ function renderStripes() {
               await openEditor(s.span_id, true);
               return;
             }
-            if (locked && !e.shiftKey) {
-              toast("Locked. Hold Shift to change selection. Click the selected Cand to edit.");
-              return;
-            }
-            await chooseVariant(s.span_id, v.variant_id, e.shiftKey, true);
+            await chooseVariant(s.span_id, v.variant_id, locked || e.shiftKey, true);
           });
           cand.innerHTML = `<div class="candName">Cand_${idx + 1}</div><div class="candText">${escapeHtml(v.text)}</div>`;
           list.appendChild(cand);
