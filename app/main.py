@@ -13,7 +13,7 @@ from app.services import storage
 def create_app() -> FastAPI:
     storage.ensure_projects_layout()
 
-    app = FastAPI(title="pinyin_fastlabel_demo")
+    app = FastAPI(title="asr_fastlabel_demo")
     app.include_router(project_controller.router)
     app.include_router(audio_controller.router)
     app.include_router(demo_controller.router)

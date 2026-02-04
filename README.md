@@ -1,4 +1,4 @@
-# pinyin_fastlabel_demo（音频快速校对/标注 Demo）
+# asr_fastlabel_demo（音频快速校对/标注 Demo）
 
 基于 `FastAPI + 原生 HTML/CSS/JS` 的轻量 Demo，用于演示**多路 ASR 结果对齐、共识合并、分歧候选快速确认/编辑、替换规则提炼与批量应用（不触碰已确认片段）**等核心工作流。
 
